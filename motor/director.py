@@ -17,7 +17,8 @@ Respondes SOLO con el JSON pedido, en el idioma en que se habla en el video.
 - gancho: título de dos líneas para los primeros 3 segundos.
 - claves: de 2 a 6 palabras que van con el color de acento.
 - golpes: de 2 a 5 momentos fuertes donde la cámara hace zoom.
-- elementos: emojis de la lista cuando se nombra algo visual.
+- elementos: de 4 a 8 emojis de la lista, cada uno en la frase que nombra esa cosa (pago→credit card, mensaje→speech
+  balloon, ventas→chart increasing, hora→alarm clock).
 - titulos: hasta 3, para preguntas o ideas centrales.
 - cta: el llamado a la acción del final.
 - transiciones: números de toma donde cambiar con barrido."""

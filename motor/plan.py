@@ -7,6 +7,7 @@ las reglas viven aquí y no en el prompt.
 import copy
 import difflib
 import re
+import textwrap
 
 from motor.texto import norm
 
@@ -148,7 +149,7 @@ class Revision:
         for campo in ("gancho", "cta"):
             titulo = self.plan.get(campo)
             if titulo and titulo.get("l1") and self._ubicar(titulo, campo):
-                titulo["l1"], titulo["l2"] = titulo["l1"].strip()[:28], titulo["l2"].strip()[:22]
+                titulo["l1"], titulo["l2"] = _recortar(titulo["l1"], 28), _recortar(titulo["l2"], 22)
             else:
                 self.plan[campo] = None
         if self.plan["gancho"] is None and self.dicho.palabras:     # nunca se abre con la cara sola
@@ -196,6 +197,11 @@ class Revision:
                 e["sonido"] = "pop" if e["sonido"] != "pop" else "sparkle"
             puestos.append(e)
         self.plan["elementos"] = puestos[:MAXIMO["elementos"]]
+
+
+def _recortar(texto, largo):
+    """Hasta la última palabra completa que cabe."""
+    return textwrap.shorten(texto, largo, placeholder="") or texto[:largo]
 
 
 def resolver_emoji(nombre):

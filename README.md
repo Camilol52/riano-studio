@@ -9,6 +9,10 @@ edición, la arma y deja pedir cambios por chat. La IA corre en el equipo del us
 
 ![De los videos sin cortar al video listo](docs/flujo.svg)
 
+| Estilos de texto | Modo cinematográfico |
+| --- | --- |
+| ![Catálogo de estilos de la app](docs/estilos.jpg) | ![Opciones del modo cinematográfico](docs/cinematografico.jpg) |
+
 ## La idea
 
 Un modelo de 7B cabe en una tarjeta gráfica normal, pero solo no edita bien: cita frases que nadie dijo, pone cosas

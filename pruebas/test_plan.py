@@ -49,3 +49,9 @@ def test_no_modifica_el_plan_original(plan, dicho):
     plan["acento"] = "verde"
     validar(plan, dicho)
     assert plan["acento"] == "verde"
+
+
+def test_un_titulo_largo_no_se_corta_a_mitad_de_palabra(plan, dicho):
+    plan["gancho"]["l1"] = "¿Quieres seguir tu publicidad de cerca?"
+    nuevo, _ = validar(plan, dicho)
+    assert nuevo["gancho"]["l1"] == "¿Quieres seguir tu"
