@@ -1,0 +1,20 @@
+[project]
+name = "riano-studio-motor"
+version = "0.1.0"
+description = "Extracto del motor de Riaño Studio: edición de video con IA local y reglas que la revisan."
+requires-python = ">=3.11"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["motor"]
+
+[tool.pytest.ini_options]
+testpaths = ["pruebas"]
+pythonpath = [".", "pruebas"]

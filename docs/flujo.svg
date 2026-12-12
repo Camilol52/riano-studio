@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="De los videos sin cortar al video listo, en siete pasos">
+<rect width="1000" height="400" rx="18" fill="#fff"/>
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#8a8a94"/></marker></defs>
+<style>.c{fill:#f5f5f7;stroke:#d9d9e0}.r{fill:#eef4ff;stroke:#3b6fe0}.t{font-size:16px;font-weight:600;fill:#1d1d1f}.s{font-size:13px;fill:#5b5b66}.l{stroke:#8a8a94;stroke-width:1.6;fill:none;marker-end:url(#f)}</style>
+<g><rect class="c" x="30" y="40" width="200" height="86" rx="12"/><text class="t" x="46" y="72">Videos sin cortar</text><text class="s" x="46" y="96">Tomas repetidas,</text><text class="s" x="46" y="114">ensayos y charla</text></g>
+<g><rect class="c" x="277" y="40" width="200" height="86" rx="12"/><text class="t" x="293" y="72">Transcripción</text><text class="s" x="293" y="96">Whisper y movimiento</text><text class="s" x="293" y="114">de la boca por palabra</text></g>
+<g><rect class="r" x="524" y="40" width="200" height="86" rx="12"/><text class="t" x="540" y="72">Mejor toma</text><text class="s" x="540" y="96">tomas.py, guion.py</text><text class="s" x="540" y="114">vocabulario.py</text></g>
+<g><rect class="r" x="770" y="40" width="200" height="86" rx="12"/><text class="t" x="786" y="72">Plan en JSON</text><text class="s" x="786" y="96">director.py</text><text class="s" x="786" y="114">qwen2.5:7b en la GPU</text></g>
+<g><rect class="r" x="770" y="200" width="200" height="86" rx="12"/><text class="t" x="786" y="232">Revisión del plan</text><text class="s" x="786" y="256">plan.py quita o corrige</text><text class="s" x="786" y="274">lo que no cumple</text></g>
+<g><rect class="c" x="524" y="200" width="200" height="86" rx="12"/><text class="t" x="540" y="232">Armado</text><text class="s" x="540" y="256">Subtítulos, escenas,</text><text class="s" x="540" y="274">gráficos y sonido</text></g>
+<g><rect class="r" x="277" y="200" width="200" height="86" rx="12"/><text class="t" x="293" y="232">Auditoría</text><text class="s" x="293" y="256">auditoria.py</text><text class="s" x="293" y="274">10 reglas medibles</text></g>
+<g><rect class="c" x="30" y="200" width="200" height="86" rx="12"/><text class="t" x="46" y="232">Video listo</text><text class="s" x="46" y="256">Render con FFmpeg</text><text class="s" x="46" y="274">y sonido a −13 LUFS</text></g>
+<path class="l" d="M230 83H275"/><path class="l" d="M477 83H522"/><path class="l" d="M724 83H768"/><path class="l" d="M870 126V198"/><path class="l" d="M770 243H726"/><path class="l" d="M524 243H479"/><path class="l" d="M277 243H232"/>
+<path class="l" d="M130 286V338H870V288"/><text class="s" x="500" y="330" text-anchor="middle">Chat: el usuario pide un cambio y el plan se ajusta sin rehacer lo demás</text>
+<rect class="r" x="30" y="364" width="16" height="16" rx="4"/><text class="s" x="54" y="377">Está en este repositorio</text><rect class="c" x="240" y="364" width="16" height="16" rx="4"/><text class="s" x="264" y="377">Solo en el producto</text>
+</svg>
