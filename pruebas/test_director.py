@@ -43,3 +43,10 @@ def test_sin_ollama_igual_hay_plan(dicho, monkeypatch):
     plan, _ = director.proponer(dicho)
     assert plan["gancho"] and plan["cta"]
     assert {"busts in silhouette", "robot"} <= {e["emoji"] for e in plan["elementos"]}
+
+
+def test_un_color_pedido_se_aplica_aunque_el_modelo_lo_ignore(plan, dicho, monkeypatch):
+    monkeypatch.setattr(llm, "chat", lambda *a, **k: {"plan": copy.deepcopy(plan), "preferencia": ""})
+    nuevo, respuesta, _ = director.conversar(plan, dicho, "cambia el color verde por azul")
+    assert nuevo["acento"] == "#1E64C8"
+    assert respuesta == "Listo: color #1E64C8"

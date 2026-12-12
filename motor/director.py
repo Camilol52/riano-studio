@@ -41,6 +41,9 @@ PIDE_TODO = ("todo", "rehaz", "otra vez", "de nuevo")
 PIDE_QUITAR = ("quita", "elimina", "borra", "saca", "sin ", "menos", "reemplaza", "cambia")
 PIDE_SIEMPRE = ("siempre", "nunca", "todos los videos", "en adelante", "cada video")
 
+COLORES = {"azul": "#1E64C8", "verde": "#18B850", "amarillo": "#F2E21A", "rojo": "#E53935", "naranja": "#E8A040",
+           "blanco": "#FFFFFF"}
+
 EMOJI_DE = {"ventas": "chart increasing", "clientes": "busts in silhouette", "mensaje": "speech balloon",
             "tiempo": "stopwatch", "pago": "credit card", "gratis": "wrapped gift", "idea": "light bulb",
             "problema": "warning", "bot": "robot", "celular": "mobile phone", "meta": "bullseye"}
@@ -99,6 +102,13 @@ def proteger(antes, propuesto, mensaje):
     return devueltos
 
 
+def color_pedido(mensaje):
+    """El último color que se nombra: «cambia el color verde por azul» → azul. None si no habla de color."""
+    dichas = norm(mensaje).split()
+    nombrados = [COLORES[p] for p in dichas if p in COLORES]
+    return nombrados[-1] if nombrados and "color" in dichas else None
+
+
 def cambios(antes, despues):
     """Lo que cambió de verdad entre dos planes, para contárselo al usuario."""
     tenia, tiene = (Counter(e["emoji"] for e in p["elementos"]) for p in (antes, despues))
@@ -123,6 +133,9 @@ def conversar(plan, dicho, mensaje, historial=(), preferencias=()):
     salida = llm.chat(mensajes, ESQUEMA_CHAT, temperatura=0.2)
 
     proteger(plan, salida["plan"], mensaje)
+    color = color_pedido(mensaje)
+    if color:       # con «pon el color azul» el modelo a veces devolvía el mismo plan
+        salida["plan"]["acento"] = color
     nuevo, avisos = validar(salida["plan"], dicho)
     hechos = cambios(plan, nuevo)
     respuesta = "Listo: " + " · ".join(hechos) if hechos else "No cambié nada en el plan."
