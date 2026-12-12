@@ -7,6 +7,8 @@ edición, la arma y deja pedir cambios por chat. La IA corre en el equipo del us
 > decisiones, con sus pruebas. No trae la app, el instalador ni el render, así que no sirve para editar videos.
 > El código completo se muestra en entrevista.
 
+**[Ver la app funcionando](https://ing-camilo.vercel.app/es#studio)** (recorrido en video de dos minutos y medio)
+
 ![De los videos sin cortar al video listo](docs/flujo.svg)
 
 | Estilos de texto | Modo cinematográfico |
